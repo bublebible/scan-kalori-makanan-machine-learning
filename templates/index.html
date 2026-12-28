@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Scan Makanan Kalori</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#eef4ec;color:#14231b}
+  .layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+  .sidebar{background:#0d4d33;color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh}
+  .sidebar h1{font-size:22px;line-height:1.25;margin:0 0 8px}.sidebar p{color:#cfe8d8;font-size:13px;line-height:1.5}
+  .nav{margin-top:28px;display:grid;gap:8px}.nav a{color:#fff;text-decoration:none;padding:11px 12px;border-radius:10px;background:rgba(255,255,255,.08)}
+  .nav a:hover{background:rgba(255,255,255,.18)} .backend{margin-top:28px;background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:13px;line-height:1.6}
+  main{padding:26px;max-width:1280px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}
+  .topbar h2{margin:0;font-size:30px;color:#0d4d33}.topbar p{margin:6px 0 0;color:#5a6d60}.badge{background:#dff3e4;color:#0d4d33;padding:9px 13px;border-radius:999px;font-weight:bold;white-space:nowrap}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}.stat,.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(13,77,51,.08)}
+  .stat small{color:#5a6d60;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}.stat strong{display:block;font-size:30px;margin:8px 0 4px;color:#0d4d33}.stat span{color:#5a6d60;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{margin-bottom:18px}.card h3{margin:0 0 6px;font-size:21px;color:#0d4d33}.card .sub{margin:0 0 16px;color:#5a6d60;font-size:14px;line-height:1.5}
+  label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}input,select{width:100%;padding:11px;border:1px solid #cbd8cb;border-radius:10px;background:#fff}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}button{margin-top:16px;background:#157347;color:#fff;border:0;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
+  button.secondary{background:#e7f3ea;color:#0d4d33;margin-left:8px}img{width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-top:12px;display:none}
+  .nutrition{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.nutri{background:#f2f7f0;border-radius:14px;padding:14px}.nutri small{color:#5a6d60}.nutri strong{display:block;font-size:23px;margin-top:5px;color:#0d4d33}
+  .bar{height:8px;background:#dce9dc;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:#2fa36b;border-radius:99px;transition:width .3s}
+  .empty{background:#f2f7f0;border-radius:14px;padding:16px;color:#5a6d60;margin-top:16px;line-height:1.5}.warning{color:#9a4b00;font-weight:bold}
+  .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.meal{background:#f7fbf7;border:1px solid #dce9dc;border-radius:16px;padding:16px}.meal h4{margin:0;color:#0d4d33}.meal .kcal{font-size:24px;font-weight:bold;margin:8px 0}.meal ul{padding-left:18px;margin:10px 0;line-height:1.55;font-size:14px}.meal small{color:#5a6d60;line-height:1.5}
+  .table-wrap{overflow:auto;max-height:420px;border:1px solid #dce9dc;border-radius:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text-align:left;border-bottom:1px solid #e5eee5}th{background:#0d4d33;color:#fff;position:sticky;top:0}tr:hover td{background:#f7fbf7}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto}.nav{grid-template-columns:repeat(2,1fr)}.stats,.grid,.menu-grid{grid-template-columns:1fr 1fr}main{padding:18px}}
+  @media(max-width:560px){.stats,.grid,.menu-grid,.form-grid,.nutrition{grid-template-columns:1fr}.topbar{display:block}.badge{display:inline-block;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h1>Scan Makanan Kalori</h1>
+    <p>Dashboard gizi berbasis Python Flask dan dataset CSV.</p>
+    <nav class="nav">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#scan">Scan Makanan</a>
+      <a href="#diet">Target Diet</a>
+      <a href="#menu">Saran Menu</a>
+      <a href="#dataset">Dataset CSV</a>
+    </nav>
+    <div class="backend"><b>Backend aktif</b><br>Python Flask<br>Dataset: dataset-makanan.csv<br>Endpoint: /api/makanan</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div><h2>Dashboard Nutrisi</h2><p>Pantau kalori makanan, target diet, dan saran menu dalam satu halaman.</p></div>
+      <div class="badge">71 makanan di dataset</div>
+    </div>
+
+    <section class="stats" id="ringkasan">
+      <div class="stat"><small>Dataset</small><strong>71</strong><span>makanan Indonesia</span></div>
+      <div class="stat"><small>Kalori Terpilih</small><strong id="stat-kalori">-</strong><span id="stat-makanan">belum dihitung</span></div>
+      <div class="stat"><small>Target Harian</small><strong id="stat-target">-</strong><span>kkal per hari</span></div>
+      <div class="stat"><small>Total Menu</small><strong id="stat-menu">-</strong><span>kkal saran menu sehari</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="scan">
+        <h3>Scan / Pilih Makanan</h3>
+        <p class="sub">Upload foto sebagai pratinjau, lalu pilih nama makanan dari dataset CSV. Backend Python menghitung nilai gizinya.</p>
+        <label>Foto makanan</label>
+        <input type="file" id="foto" accept="image/*">
+        <img id="preview" alt="Pratinjau foto makanan">
+        <label>Nama makanan</label>
+        <select id="makanan">
+          {% for m in makanan %}<option value="{{ m.nama }}" data-porsi="{{ m.porsi_g }}">{{ m.nama }} — {{ m.kategori }}</option>{% endfor %}
+        </select>
+        <label>Berat porsi (gram)</label>
+        <input type="number" id="gram" value="150" min="1">
+        <button onclick="hitung()">Hitung Kalori &amp; Gizi</button>
+        <div id="hasil"><div class="empty">Hasil kalori, protein, lemak, karbohidrat, dan serat akan tampil sebagai kartu di sini.</div></div>
+      </section>
+
+      <section class="card" id="diet">
+        <h3>Target Diet</h3>
+        <p class="sub">Isi data tubuh dan targetnya. Backend menghitung IMT, BMR, TDEE, target kalori, dan kebutuhan gizi harian.</p>
+        <div class="form-grid">
+          <div><label>Berat badan (kg)</label><input type="number" id="bb" value="70"></div>
+          <div><label>Tinggi badan (cm)</label><input type="number" id="tb" value="170"></div>
+          <div><label>Umur (tahun)</label><input type="number" id="umur" value="25"></div>
+          <div><label>Jenis kelamin</label><select id="jenis_kelamin"><option value="laki-laki">Laki-laki</option><option value="perempuan">Perempuan</option></select></div>
+          <div><label>Aktivitas</label><select id="aktivitas"><option value="1.2">Ringan</option><option value="1.375" selected>Sedang</option><option value="1.55">Aktif</option></select></div>
+          <div><label>Target BB (kg)</label><input type="number" id="target_bb" value="65"></div>
+          <div><label>Durasi diet (bulan)</label><input type="number" id="bulan" value="3" min="1" max="12"></div>
+        </div>
+        <button onclick="hitungDiet()">Hitung Target &amp; Menu</button>
+        <button class="secondary" onclick="gantiMenu()">Ganti Variasi Menu</button>
+        <div id="hasil-diet"><div class="empty">Hasil target diet akan tampil di sini.</div></div>
+      </section>
+    </div>
+
+    <section class="card" id="menu">
+      <h3>Saran Menu Sehari</h3>
+      <p class="sub">Menu disusun backend dari dataset CSV mendekati target kalori harian, lengkap dengan gizi per makanan dan total sehari.</p>
+      <div id="hasil-menu"><div class="empty">Hitung target diet dulu, lalu saran sarapan, makan siang, camilan, dan makan malam tampil di sini.</div></div>
+    </section>
+
+    <section class="card" id="dataset">
+      <h3>Dataset Makanan CSV</h3>
+      <p class="sub">Data ini dibaca langsung dari <b>dataset-makanan.csv</b> oleh backend Python. Nilai gizi ditampilkan per 100 gram.</p>
+      <label>Cari makanan</label>
+      <input type="search" id="cari" placeholder="Contoh: rendang, ayam, nasi">
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Makanan</th><th>Kategori</th><th>Kalori</th><th>Protein</th><th>Lemak</th><th>Karbo</th><th>Serat</th></tr></thead>
+          <tbody id="tabel-dataset">
+          {% for m in makanan %}
+            <tr><td><b>{{ m.nama }}</b></td><td>{{ m.kategori }}</td><td>{{ m.kalori }} kkal</td><td>{{ m.protein }} g</td><td>{{ m.lemak }} g</td><td>{{ m.karbohidrat }} g</td><td>{{ m.serat }} g</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const foto=document.getElementById('foto'), preview=document.getElementById('preview');
+foto.addEventListener('change',()=>{if(foto.files[0]){preview.src=URL.createObjectURL(foto.files[0]);preview.style.display='block';}});
+const selectMakanan=document.getElementById('makanan');
+function sesuaikanPorsi(){document.getElementById('gram').value=selectMakanan.selectedOptions[0].dataset.porsi;}
+selectMakanan.addEventListener('change',sesuaikanPorsi); sesuaikanPorsi();
+
+document.getElementById('cari').addEventListener('input',function(){
+  const kata=this.value.toLowerCase();
+  document.querySelectorAll('#tabel-dataset tr').forEach(row=>{row.style.display=row.textContent.toLowerCase().includes(kata)?'':'none';});
+});
+
+function kartu(label,nilai,satuan,maks){
+  const persen=Math.min(100,Math.round(nilai/maks*100));
+  return `<div class="nutri"><small>${label}</small><strong>${nilai} ${satuan}</strong><div class="bar"><i style="width:${persen}%"></i></div></div>`;
+}
+
+async function hitung(){
+  const r=await fetch('/api/hitung',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nama:selectMakanan.value,gram:document.getElementById('gram').value})});
+  const d=await r.json();
+  document.getElementById('stat-kalori').textContent=d.kalori;
+  document.getElementById('stat-makanan').textContent=d.nama+' • '+d.gram+' gram';
+  document.getElementById('hasil').innerHTML=`<div class="nutrition">
+    ${kartu('Kalori',d.kalori,'kkal',800)}${kartu('Protein',d.protein,'g',50)}
+    ${kartu('Lemak',d.lemak,'g',40)}${kartu('Karbohidrat',d.karbohidrat,'g',100)}
+    ${kartu('Serat',d.serat,'g',15)}<div class="nutri"><small>Makanan</small><strong style="font-size:19px">${d.nama}</strong><small>${d.gram} gram</small></div>
+  </div>`;
+}
+
+let targetKaloriTerakhir=0, variasiMenu=0;
+async function tampilMenu(){
+  if(!targetKaloriTerakhir)return;
+  const r=await fetch('/api/saran-menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_kalori:targetKaloriTerakhir,variasi:variasiMenu})});
+  const d=await r.json();
+  document.getElementById('stat-menu').textContent=d.total_sehari.kalori;
+  let html='<div class="menu-grid">';
+  for(const m of d.menu){
+    html+=`<div class="meal"><h4>${m.waktu}</h4><div class="kcal">${m.subtotal.kalori} kkal</div><ul>`;
+    for(const i of m.items)html+=`<li><b>${i.nama}</b> ${i.gram} g<br><small>${i.kalori} kkal • protein ${i.protein} g • lemak ${i.lemak} g • karbo ${i.karbohidrat} g • serat ${i.serat} g</small></li>`;
+    html+=`</ul><small>Subtotal protein ${m.subtotal.protein} g, lemak ${m.subtotal.lemak} g, karbo ${m.subtotal.karbohidrat} g, serat ${m.subtotal.serat} g.</small></div>`;
+  }
+  const t=d.total_sehari;
+  html+=`</div><div class="empty"><b>Total sehari: ${t.kalori} kkal</b> • protein ${t.protein} g • lemak ${t.lemak} g • karbohidrat ${t.karbohidrat} g • serat ${t.serat} g • target ${d.target_kalori} kkal</div>`;
+  document.getElementById('hasil-menu').innerHTML=html;
+}
+function gantiMenu(){variasiMenu++;tampilMenu();}
+
+async function hitungDiet(){
+  const r=await fetch('/api/target-diet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bb:document.getElementById('bb').value,tb:document.getElementById('tb').value,umur:document.getElementById('umur').value,jenis_kelamin:document.getElementById('jenis_kelamin').value,aktivitas:document.getElementById('aktivitas').value,target_bb:document.getElementById('target_bb').value,bulan:document.getElementById('bulan').value})});
+  const d=await r.json();
+  document.getElementById('stat-target').textContent=d.target_kalori_per_hari;
+  document.getElementById('hasil-diet').innerHTML=`<div class="nutrition">
+    ${kartu('IMT',d.imt,'',35)}${kartu('BMR',d.bmr,'kkal',2500)}
+    ${kartu('TDEE',d.tdee,'kkal',3500)}${kartu('Target kalori',d.target_kalori_per_hari,'kkal/hari',3500)}
+    ${kartu('Protein',d.protein_g,'g/hari',200)}${kartu('Karbohidrat',d.karbohidrat_g,'g/hari',400)}
+    ${kartu('Lemak',d.lemak_g,'g/hari',120)}${kartu('Serat',d.serat_g,'g/hari',40)}
+  </div>${d.peringatan?'<p class="warning">'+d.peringatan+'</p>':''}`;
+  targetKaloriTerakhir=d.target_kalori_per_hari;variasiMenu=0;tampilMenu();
+}
+</script>
+</body>
+</html>

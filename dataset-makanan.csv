@@ -1,0 +1,72 @@
+nama_makanan,kategori,kalori_kkal_per_100g,protein_g_per_100g,lemak_g_per_100g,karbohidrat_g_per_100g,serat_g_per_100g,porsi_umum_g,label_porsi,kata_kunci_pencarian
+Nasi putih,Pokok & Mie,180,3,0.3,39.8,0.4,150,1 centong besar,beras nasi pulen
+Nasi merah,Pokok & Mie,149,2.8,0.4,32.5,1.8,150,1 centong besar,beras merah
+Nasi uduk / nasi gurih,Pokok & Mie,190,4.7,7.5,26,0.5,150,1 porsi,nasi gurih santan lemak
+Nasi goreng,Pokok & Mie,240,5,10,32,1,250,1 piring,nasgor
+Nasi rames,Pokok & Mie,155,10.3,4.2,19.1,1,300,1 piring campur,nasi campur warteg
+Bubur ayam,Pokok & Mie,75,3.5,2,11,0.5,300,1 mangkuk,bubur
+Mie ayam,Pokok & Mie,102,6.2,3.9,10.5,1.2,300,1 mangkuk,mi ayam
+Mie bakso,Pokok & Mie,114,5.3,3,16.4,1.2,350,1 mangkuk,mi bakso
+Mie goreng,Pokok & Mie,175,5,8,22,1.5,280,1 piring,mi goreng tektek
+Mie instan goreng,Pokok & Mie,450,8,18,62,3,85,1 bungkus (berat kering),indomie mi instan
+Roti tawar putih,Pokok & Mie,248,8,1.2,50,2.7,60,2 lembar,roti
+Kentang rebus,Pokok & Mie,77,2,0.1,17.5,2.2,150,1 buah sedang,kentang
+Ubi jalar kukus,Pokok & Mie,100,0.7,0.3,23.8,2.5,150,1 buah sedang,ubi
+Singkong rebus,Pokok & Mie,146,1.2,0.3,34.7,1.8,150,1 potong besar,singkong
+Jagung rebus,Pokok & Mie,142,5,0.7,30.3,2,120,1 tongkol sedang (pipilan),jagung
+Ayam goreng (dada),Lauk,246,37.9,9,0.7,0,100,1 potong dada,ayam goreng pasundan
+Ayam goreng (paha),Lauk,275,37.4,12.2,1.3,0,100,1 potong paha,ayam kalasan paha
+Dada ayam panggang,Lauk,165,31,3.6,0,0,120,1 potong tanpa kulit,ayam bakar dada fillet
+Rendang sapi,Lauk,193,22.6,7.9,7.8,0.5,75,1 potong,rendang daging
+Sate ayam + bumbu kacang,Lauk,225,19,13,8,1,150,10 tusuk + bumbu,sate
+Bakso sapi (semangkuk),Lauk,100,6.5,4,12,1.2,350,1 mangkuk + kuah & mie,bakso
+Telur rebus,Lauk,138,13,9.3,0.7,0,55,1 butir,telur
+Telur dadar,Lauk,251,16.3,19.4,1.4,0,55,1 butir didadar,telur goreng omelet
+Tempe goreng,Lauk,336,20,28,7.8,2,50,2 potong sedang,tempe
+Tempe kukus / rebus,Lauk,201,20.8,8.8,13.5,1.4,50,2 potong sedang,tempe
+Tahu goreng,Lauk,115,9.7,8.5,2.5,1,50,1 potong besar,tahu
+Tahu kukus / rebus,Lauk,80,10.9,4.7,0.8,0.5,80,1 potong besar,tahu putih
+Gulai ikan,Lauk,106,16.5,3.3,2.5,0.3,100,1 potong + kuah,ikan gulai
+Bandeng presto,Lauk,296,17.1,20.3,11.3,0.5,100,1 potong,ikan bandeng
+Salmon panggang,Lauk,208,20,13,0,0,120,1 fillet sedang,ikan salmon
+Daging sapi panggang,Lauk,250,26,15,0,0,100,1 potong,steak sapi
+Gado-gado,Sayur & Kuah,137,6.1,3.2,21,3,300,1 piring,gado gado pecel sayur kacang
+Ketoprak,Sayur & Kuah,153,7.9,7.7,13,2.5,300,1 piring,ketoprak
+Sayur asem,Sayur & Kuah,29,0.7,0.6,5,1.5,250,1 mangkuk,sayur asam
+Sayur sop,Sayur & Kuah,27,1.3,2,1,1.2,250,1 mangkuk,sup sayur sop
+Capcay sayur,Sayur & Kuah,97,5.8,6.3,4.2,2,200,1 piring kecil,capcai
+Pelecing kangkung,Sayur & Kuah,75,2.5,2.8,10,2,150,1 piring kecil,kangkung tumis
+Gudeg,Sayur & Kuah,160,3.3,9.2,16,3,150,1 porsi sayur gudeg,gudeg nangka
+Soto ayam,Sayur & Kuah,69,6,2.8,4.5,0.8,350,1 mangkuk (tanpa nasi),soto
+Soto betawi,Sayur & Kuah,135,2.5,8.8,11.5,0.8,350,1 mangkuk (tanpa nasi),soto santan
+Rawon,Sayur & Kuah,60,5.4,2.5,4,0.8,350,1 mangkuk (tanpa nasi),rawon
+Pempek kapal selam,Sayur & Kuah,152,4.5,2.3,28.2,1,150,1 buah + cuko,pempek
+Bakwan sayur,Jajanan,280,8.2,10.2,39,2,50,1 buah besar,gorengan bala bala
+Pisang goreng,Jajanan,240,2,10,35,2,80,1 buah,gorengan pisang
+Martabak manis,Jajanan,276,5,11,40,1.5,100,1 potong,martabak terang bulan
+Martabak telur,Jajanan,278,5.1,8.6,45,1.5,100,1 potong,martabak mesir
+Onde-onde,Jajanan,336,4,9.8,57.9,2,40,1 buah,onde
+Kelepon,Jajanan,215,3.7,3.7,41.8,1.5,60,4 butir,klepon
+Kerupuk udang goreng,Jajanan,477,4.7,20.5,68.5,1,20,segenggam,kerupuk
+Emping melinjo,Jajanan,345,12,1.5,71.5,2,20,segenggam,emping
+Kentang goreng,Jajanan,312,3.4,15,41,3.8,100,1 porsi kecil,french fries
+Donat gula,Jajanan,400,6,20,50,2,60,1 buah,donat
+Burger sapi,Jajanan,250,13,12,22,1.5,200,1 buah,burger
+Pizza keju,Jajanan,266,11,10,33,2,125,1 potong (slice),pizza
+Pisang ambon,Buah,108,1,0.8,24.3,2.6,120,1 buah,pisang
+Apel,Buah,52,0.3,0.2,14,2.4,180,1 buah sedang,apel
+Jeruk,Buah,47,0.9,0.1,12,2.4,130,1 buah sedang,jeruk
+Mangga,Buah,60,0.8,0.4,15,1.6,200,daging 1 buah sedang,mangga
+Semangka,Buah,30,0.6,0.2,7.6,0.4,250,1 potong besar,semangka
+Pepaya,Buah,43,0.5,0.3,11,1.7,200,1 potong besar,pepaya
+Alpukat,Buah,160,2,15,9,7,100,setengah buah besar,alpukat avokad
+Anggur,Buah,69,0.7,0.2,18,0.9,150,1 mangkuk kecil,anggur
+Durian,Buah,147,1.5,5.3,27,3.8,100,daging buah ±3 biji,durian
+Susu sapi segar,Minuman,61,3.2,3.5,4.3,0,200,1 gelas (200 ml),susu
+Yogurt plain,Minuman,59,3.5,3.3,4.7,0,150,1 cup kecil,yoghurt
+Teh manis,Minuman,32,0,0,8.5,0,250,1 gelas (250 ml),teh es teh manis
+Kopi susu gula aren,Minuman,70,1.5,2.5,11,0,250,1 gelas (250 ml),kopi susu
+Boba milk tea,Minuman,85,1,2,16,0.3,500,1 gelas besar (500 ml),boba bubble tea
+Jus jeruk,Minuman,45,0.7,0.2,10.4,0.2,250,1 gelas (250 ml),jus
+Air kelapa,Minuman,19,0.7,0.2,3.7,1.1,300,1 gelas besar (300 ml),kelapa muda
+Soda cola,Minuman,42,0,0,10.6,0,330,1 kaleng (330 ml),soda cola minuman bersoda
